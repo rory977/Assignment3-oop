@@ -40,7 +40,6 @@ bool InfinityBoard::update_board(const bgf::Move<char>& move)
     if (!three_in_row(sym)&& n_moves > 6)
     {
         board[move_history.front().x][move_history.front().y] = BLANK;
-        --n_moves;
         move_history.pop();
     }
     return true;
