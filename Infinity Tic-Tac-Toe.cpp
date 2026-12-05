@@ -1,0 +1,48 @@
+#include "Infinity Tic-Tac-Toe.h"
+
+InfinityBoard::InfinityBoard()
+    : bgf::Board<char>(3, 3, BLANK) {
+}
+
+bool InfinityBoard::three_in_row(char symbol) const
+{
+    if (symbol == BLANK) 
+    {
+        return false;
+    }
+
+    for (int i = 0; i < 3; ++i)
+    {
+        if ((board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) ||
+            (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol)) {
+            return true;
+        }
+    }
+
+    return (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) ||
+        (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol);
+    }
+
+bool InfinityBoard::update_board(const bgf::Move<char>& move)
+{
+    int x = move.get_x();
+    int y = move.get_y();
+    char sym = move.get_symbol();
+
+    if (!in_bounds(x, y) || board[x][y] != BLANK)
+    {
+        return false;
+    }
+    board[x][y] = sym;
+    ++n_moves;
+    move_history.push({x, y});
+
+    if (!three_in_row(sym)&& n_moves > 6)
+    {
+        board[move_history.front().x][move_history.front().y] = BLANK;
+        --n_moves;
+        move_history.pop();
+    }
+    return true;
+}
+

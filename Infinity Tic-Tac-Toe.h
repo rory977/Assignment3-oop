@@ -3,15 +3,22 @@
 #include <array>
 #include <memory>
 #include <optional>
+#include <queue>
 
 class InfinityBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
+    bool three_in_row(char symbol) const;
+    struct CellPos {
+        int x;
+        int y;   
+    };
+    std::queue<CellPos> move_history;    
 
 public:
     InfinityBoard();
 
-public:
+    bool update_board(const bgf::Move<char>& move) override;
 
     bool is_win(const bgf::Player<char>& player) const override;
 
