@@ -1,19 +1,21 @@
 #pragma once
 
 #include "BoardGame_Framework.h"
+#include <set>
 
-class NumericalBoard : public bgf::Board<int> {
+class NumericalBoard : public bgf::Board<int>
+{
 private:
     static constexpr int BLANK = 0;
+    std::set<int> used_numbers;
 
     bool is_used(int number) const;
 
 public:
     NumericalBoard();
 
-
-    bool update_board(const bgf::Move<int>& move) override;
-
-    
+    bool update_board(const bgf::Move<int> &move) override;
+    bool is_win(const bgf::Player<int> &player) const override;
+    bool is_draw(const bgf::Player<int> &player) const override;
+    std::vector<bgf::Move<int>> get_valid_moves(int symbol) const override;
 };
- 
