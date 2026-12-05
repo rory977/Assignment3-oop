@@ -18,3 +18,11 @@ bool NumericalBoard::is_win(const bgf::Player<int> &player) const
        }
        return false;
 }
+
+
+bool NumericalBoard::is_draw(const bgf::Player<int> &player) const {
+       if(n_moves == 9 && !is_win(player)) {
+              return true;
+       }
+       return false;
+}
