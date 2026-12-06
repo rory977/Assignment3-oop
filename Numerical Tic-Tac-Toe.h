@@ -19,3 +19,11 @@ public:
     bool is_draw(const bgf::Player<int> &player) const override;
     std::vector<bgf::Move<int>> get_valid_moves(int symbol) const override;
 };
+class NumericalConsoleUI : public bgf::ConsoleUI<int>
+{
+    public:
+    NumericalConsoleUI();
+    std::array<std::shared_ptr<bgf::Player<int>>, 2> setup_players() override;
+    std::optional<bgf::Move<int>> get_human_move(const bgf::Player<int> &player) override;
+
+};
