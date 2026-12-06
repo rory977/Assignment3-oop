@@ -1,5 +1,35 @@
 #include "Numerical Tic-Tac-Toe.h"
 
+
+NumericalBoard::NumericalBoard() : bgf::Board<int>(3, 3, 0) {
+}
+bool NumericalBoard::update_board(const bgf::Move<int>& move) {
+    int x = move.get_x();
+    int y = move.get_y();
+    int number = move.get_symbol();
+
+
+    if (!in_bounds(x, y) || board[x][y] != 0) return false;
+
+    if (number < 1 || number > 9) return false;
+
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++)
+            if (board[i][j] == number) return false;
+
+
+    bool player1_turn = (n_moves % 2 == 0);
+    bool player2_turn= (number % 2 == 1);
+    if (player1_turn != player2_turn) return false;
+
+    board[x][y] = number;
+    n_moves++;
+    return true;
+}
+ 
+
+
+
 bool NumericalBoard::is_win(const bgf::Player<int> &player) const
 {
        int s = player.get_symbol();
