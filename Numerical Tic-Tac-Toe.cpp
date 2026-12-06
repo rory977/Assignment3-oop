@@ -28,6 +28,26 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move) {
 }
  
 
+std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
+    std::vector<bgf::Move<int>> moves;
+
+    for (int x = 0; x < 3; x++) {
+        for (int y = 0; y < 3; y++) {
+            for (int n = 1; n <= 9; n++) {
+                bool used = false;
+                for (int i = 0; i < 3; i++)
+                    for (int j = 0; j < 3; j++)
+                        if (board[i][j] == n) used = true;
+
+                if (board[x][y] == 0 && n % 2 == symbol % 2 && !used)
+                    moves.emplace_back(x, y, n);
+            }
+        }
+    }
+    return moves;
+}
+
+
 
 
 bool NumericalBoard::is_win(const bgf::Player<int> &player) const

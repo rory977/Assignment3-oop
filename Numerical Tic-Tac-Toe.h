@@ -2,6 +2,7 @@
 
 #include "BoardGame_Framework.h"
 #include <set>
+#include <vector>
 
 class NumericalBoard : public bgf::Board<int>
 {
