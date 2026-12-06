@@ -17,15 +17,15 @@ void menu()
        cin >> userChoice;
 
        cout << " Choose Player 1 Type: " << endl;
-       cout << "1. Human" << endl;
-       cout << "2. Random" << endl;
+       cout << "1. HUMAN" << endl;
+       cout << "2. RANDOM" << endl;
        cout << "Enter your choice: ";
        int player1Type;
        cin >> player1Type;
 
        cout << " Choose Player 2 Type: " << endl;
-       cout << "1. Human" << endl;
-       cout << "2. Random" << endl;
+       cout << "1. HUMAN" << endl;
+       cout << "2. RANDOM" << endl;
        cout << "Enter your choice: ";
        int player2Type;
        cin >> player2Type;
