@@ -63,6 +63,22 @@ bool InfinityBoard::is_draw(const bgf::Player<char>& player) const {
     return false;
 }
 
+std::vector<bgf::Move<char>> InfinityBoard::get_valid_moves(char symbol) const
+{
+    std::vector <bgf::Move<char>> valid_moves;
+    for (int i = 0; i < 3; i++)
+    {
+        for (int j = 0; j < 3; j++)
+        {
+            if (board[i][j] == BLANK)
+            {
+                valid_moves.push_back(bgf::Move<char>(i, j, symbol));
+            }
+        }
+    }
+    return valid_moves;    
+}
+
 InfinityConsoleUI::InfinityConsoleUI() : bgf::ConsoleUI<char>(3) {
 }
 
