@@ -21,7 +21,7 @@ void play_infinity()
     auto ui = make_shared<InfinityConsoleUI>();
     auto board = make_shared<InfinityBoard>();
     auto players = ui->setup_players();
-    bgf::GameEngine<int> game(board, players, ui);
+    bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
 void menu()
