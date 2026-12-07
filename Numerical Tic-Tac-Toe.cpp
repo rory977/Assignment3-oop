@@ -100,7 +100,7 @@ NumericalConsoleUI::setup_players()
               }
               if (type == bgf::PlayerType::RANDOM)
               {
-                     return std::make_shared<bgf::RandomPlayer<int>>(name, symbol, type);
+                     return std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
               }
               return std::make_shared<bgf::Player<int>>(name, symbol, bgf::PlayerType::HUMAN);
        };
@@ -116,7 +116,7 @@ NumericalConsoleUI::get_human_move(const bgf::Player<int> &player)
        int x, y, number;
        std::cout << "\n"
                  << player.get_name() << " , enter row column and number: ";
-       while (!(std::cin >> x >> y >> number) || x < 0 || x > 2 || y < 0 || y > 2)
+       while (!(std::cin >> x >> y >> number) || x < 0 || x > 2 || y < 0 || y > 2 || number < 1 || number > 9)
        {
               std::cin.clear();
               std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
