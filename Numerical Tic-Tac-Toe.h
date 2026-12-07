@@ -8,9 +8,7 @@ class NumericalBoard : public bgf::Board<int>
 {
 private:
     static constexpr int BLANK = 0;
-    std::set<int> used_numbers;
 
-    bool is_used(int number) const;
 
 public:
     NumericalBoard();

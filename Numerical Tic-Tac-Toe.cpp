@@ -21,8 +21,8 @@ bool NumericalBoard::update_board(const bgf::Move<int> &move)
                             return false;
 
        bool player1_turn = (n_moves % 2 == 0);
-       bool player2_turn = (number % 2 == 1);
-       if (player1_turn != player2_turn)
+       bool number_is_odd = (number % 2 == 1);
+       if (player1_turn != number_is_odd)
               return false;
 
        board[x][y] = number;
