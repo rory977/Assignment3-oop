@@ -82,6 +82,34 @@ std::vector<bgf::Move<char>> InfinityBoard::get_valid_moves(char symbol) const
 InfinityConsoleUI::InfinityConsoleUI() : bgf::ConsoleUI<char>(3) {
 }
 
+
+std::array<std::shared_ptr<bgf::Player<char>>, 2>
+InfinityConsoleUI::setup_players()
+{  
+       auto create_player = [this](const std::string &label, char symbol) -> std::shared_ptr<bgf::Player<char>>
+       {
+              std::string name = prompt_player_name(label);
+              bgf::PlayerType type = prompt_player_type(label);
+              while (type == bgf::PlayerType::AI)
+              {
+                     display_message("Smart AI is not supported . Please choose Human or Random Computer.");
+                     type = prompt_player_type(label);
+              }
+              if (type == bgf::PlayerType::RANDOM)
+              {
+                     return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+              }
+              return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+       };
+    
+       return {
+        create_player("Player 1", 'X'),
+        create_player("Player 2", 'O')
+    };
+
+
+}
+
 std::optional<bgf::Move<char>> InfinityConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
 
