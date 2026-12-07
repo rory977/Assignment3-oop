@@ -65,3 +65,19 @@ bool InfinityBoard::is_draw(const bgf::Player<char>& player) const {
 
 InfinityConsoleUI::InfinityConsoleUI() : bgf::ConsoleUI<char>(3) {
 }
+
+std::optional<bgf::Move<char>> InfinityConsoleUI::get_human_move(const bgf::Player<char>& player) {
+    int x, y;
+
+    std::cout << player.get_name() << " (" << player.get_symbol()
+         << "), enter row and column (0-2): ";
+
+    while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        std::cout << "Invalid input. Enter (x, y) between 0 and 2: ";
+    }
+
+    return bgf::Move<char>(x, y, player.get_symbol());
+}
