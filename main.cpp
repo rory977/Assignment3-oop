@@ -1,6 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "Numerical Tic-Tac-Toe.h"
 #include "Infinity Tic-Tac-Toe.h"
+#include "Misere Tic-Tac-Toe.h"
 
 #include <iostream>
 #include <limits>
@@ -24,6 +25,14 @@ void play_infinity()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
+void play_Misere(){
+    auto ui = make_shared<MisereConsoleUI>();
+    auto board = make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 void menu()
 {
     int userChoice;
@@ -32,7 +41,8 @@ void menu()
         cout << "=========== Board Game ============" << endl;
         cout << "1. Numerical Tic-Tac-Toe" << endl;
         cout << "2. Infinity Tic-Tac-Toe" << endl;
-        cout << "3. Exit" << endl;
+        cout << "3. Misere Infinity Tic-Tac-Toe" << endl;
+        cout << "4. Exit" << endl;
         cout << "===================================" << endl;
         cout << "Enter your choice: ";
 
@@ -53,6 +63,9 @@ void menu()
             play_infinity();
             break;
         case 3:
+            play_Misere();
+            break;
+        case 4:
             cout << "Exiting the game." << endl;
             return;
         default:

@@ -19,6 +19,10 @@ bool MisereBoard::update_board(const bgf::Move<char>& move)
     return true;
 }
 
+bool MisereBoard::is_win(const bgf::Player<char>& player) const {
+    return false; 
+}
+
 bool MisereBoard::is_lose(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
@@ -31,10 +35,6 @@ bool MisereBoard::is_lose(const bgf::Player<char>& player) const {
 
     return (board[0][0] == s && board[1][1] == s && board[2][2] == s) ||
            (board[0][2] == s && board[1][1] == s && board[2][0] == s);
-}
-
-bool MisereBoard::is_win(const bgf::Player<char>& player) const {
-    return false; 
 }
 
 bool MisereBoard::is_draw(const bgf::Player<char>& player) const {
