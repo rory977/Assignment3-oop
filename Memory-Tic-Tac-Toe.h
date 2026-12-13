@@ -31,9 +31,9 @@ public:
 };
 
 
-class InfinityConsoleUI : public bgf::ConsoleUI<char> {
+class MemoryConsoleUI : public bgf::ConsoleUI<char> {
 public:
-    InfinityConsoleUI();
+    MemoryConsoleUI();
 
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
 
