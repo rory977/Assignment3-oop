@@ -2,7 +2,7 @@
 #include "Numerical Tic-Tac-Toe.h"
 #include "Infinity Tic-Tac-Toe.h"
 #include "Misere Tic-Tac-Toe.h"
-
+#include "4x4-Tic-Tac-Toe.h"
 #include <iostream>
 #include <limits>
 
@@ -33,6 +33,16 @@ void play_Misere(){
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
+void play_4x4()
+{
+    auto ui = make_shared<fxfConsoleUI>();
+    auto board = make_shared<fxfBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 void menu()
 {
     int userChoice;
@@ -42,7 +52,8 @@ void menu()
         cout << "1. Numerical Tic-Tac-Toe" << endl;
         cout << "2. Infinity Tic-Tac-Toe" << endl;
         cout << "3. Misere Infinity Tic-Tac-Toe" << endl;
-        cout << "4. Exit" << endl;
+        cout << "4. 4x4 Tic-Tac-Toe" << endl;
+        cout << "5. Exit" << endl;
         cout << "===================================" << endl;
         cout << "Enter your choice: ";
 
@@ -66,6 +77,9 @@ void menu()
             play_Misere();
             break;
         case 4:
+            play_4x4();
+            break;
+        case 5:
             cout << "Exiting the game." << endl;
             return;
         default:
