@@ -4,6 +4,7 @@
 #include "Misere Tic-Tac-Toe.h"
 #include "4x4-Tic-Tac-Toe.h"
 #include "Pyramid-Tic-Tac-Toe.h"
+#include "5x5-Tic-Tac-Toe .h"
 #include <iostream>
 #include <limits>
 
@@ -53,6 +54,15 @@ void play_Pyramid()
     game.run();
 }
 
+void play_5x5()
+{
+    auto ui = make_shared<FiveByFiveConsoleUI>();
+    auto board = make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 void menu()
 {
     int userChoice;
@@ -64,7 +74,8 @@ void menu()
         cout << "3. Misere Infinity Tic-Tac-Toe" << endl;
         cout << "4. 4x4 Tic-Tac-Toe" << endl;
         cout << "5. Pyramid Tic-Tac-Toe" << endl;
-        cout << "6. Exit" << endl;
+        cout << "6. 5x5 Tic-Tac-Toe" << endl;
+        cout << "7. Exit" << endl;
         cout << "===================================" << endl;
         cout << "Enter your choice: ";
 
@@ -94,6 +105,9 @@ void menu()
             play_Pyramid();
             break;
         case 6:
+            play_5x5();
+            break;
+        case 7:
             cout << "Exiting the game." << endl;
             return;
         default:
