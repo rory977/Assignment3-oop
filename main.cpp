@@ -3,6 +3,7 @@
 #include "Infinity Tic-Tac-Toe.h"
 #include "Misere Tic-Tac-Toe.h"
 #include "4x4-Tic-Tac-Toe.h"
+#include "Pyramid-Tic-Tac-Toe.h"
 #include <iostream>
 #include <limits>
 
@@ -43,6 +44,15 @@ void play_4x4()
     game.run();
 }
 
+void play_Pyramid()
+{
+    auto ui = make_shared<PyramidConsoleUI>();
+    auto board = make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 void menu()
 {
     int userChoice;
@@ -53,7 +63,8 @@ void menu()
         cout << "2. Infinity Tic-Tac-Toe" << endl;
         cout << "3. Misere Infinity Tic-Tac-Toe" << endl;
         cout << "4. 4x4 Tic-Tac-Toe" << endl;
-        cout << "5. Exit" << endl;
+        cout << "5. Pyramid Tic-Tac-Toe" << endl;
+        cout << "6. Exit" << endl;
         cout << "===================================" << endl;
         cout << "Enter your choice: ";
 
@@ -80,6 +91,9 @@ void menu()
             play_4x4();
             break;
         case 5:
+            play_Pyramid();
+            break;
+        case 6:
             cout << "Exiting the game." << endl;
             return;
         default:
