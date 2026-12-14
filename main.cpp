@@ -3,8 +3,10 @@
 #include "Infinity Tic-Tac-Toe.h"
 #include "Misere Tic-Tac-Toe.h"
 #include "4x4-Tic-Tac-Toe.h"
-#include "Pyramid-Tic-Tac-Toe.h"
 #include "5x5-Tic-Tac-Toe .h"
+#include "Pyramid-Tic-Tac-Toe.h"
+#include "Dimond Tic-Tac-Toe.h"
+#include "Memory-Tic-Tac-Toe.h"
 #include <iostream>
 #include <limits>
 
@@ -53,7 +55,6 @@ void play_Pyramid()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
-
 void play_5x5()
 {
     auto ui = make_shared<FiveByFiveConsoleUI>();
@@ -62,6 +63,16 @@ void play_5x5()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
+void play_Dimond()
+{
+    auto ui = make_shared<DimondConsoleUI>();
+    auto board = make_shared<DimondBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 
 void menu()
 {
@@ -74,8 +85,9 @@ void menu()
         cout << "3. Misere Infinity Tic-Tac-Toe" << endl;
         cout << "4. 4x4 Tic-Tac-Toe" << endl;
         cout << "5. Pyramid Tic-Tac-Toe" << endl;
-        cout << "6. 5x5 Tic-Tac-Toe" << endl;
-        cout << "7. Exit" << endl;
+        cout<< "6. 5x5 Tic-Tac-Toe" << endl;
+        cout << "7. Dimond Tic-Tac-Toe" << endl;
+        cout << "8. Exit" << endl;
         cout << "===================================" << endl;
         cout << "Enter your choice: ";
 
@@ -108,6 +120,9 @@ void menu()
             play_5x5();
             break;
         case 7:
+            play_Dimond();
+            break;
+        case 8:
             cout << "Exiting the game." << endl;
             return;
         default:
