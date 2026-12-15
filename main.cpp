@@ -9,6 +9,7 @@
 #include "Memory-Tic-Tac-Toe.h"
 #include "SUS.h"
 #include "Four-in-a-row.h"
+#include "Word-Tic-Tac-Toe.h"
 #include <iostream>
 #include <limits>
 
@@ -99,6 +100,15 @@ void play_FourInARow()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_Word_TicTacToe()
+{
+    auto ui = make_shared<WordConsoleUI>();
+    auto board = make_shared<WordBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 void menu()
 {
     int userChoice;
@@ -115,7 +125,8 @@ void menu()
         cout << "8. Memory Tic-Tac-Toe" << endl;
         cout << "9. SUS" << endl;
         cout << "10. Four-in-a-row" << endl;
-        cout << "11. Exit" << endl;
+        cout << "11. Word Tic-Tac-Toe" << endl;
+        cout << "12. Exit" << endl;
         cout << "===================================" << endl;
         cout << "Enter your choice: ";
 
