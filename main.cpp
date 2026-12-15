@@ -169,7 +169,11 @@ void menu()
             break;
         case 10:
             play_FourInARow();
+            break;
         case 11:
+            play_Word_TicTacToe();
+            break;
+        case 12:
             cout << "Exiting the program." << endl;
             return;
         default:
