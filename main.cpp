@@ -158,7 +158,7 @@ void menu()
             break;
         case 10:
             play_FourInARow();
-            case 11:
+        case 11:
             cout << "Exiting the program." << endl;
             return;
         default:
