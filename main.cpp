@@ -7,6 +7,7 @@
 #include "Pyramid-Tic-Tac-Toe.h"
 #include "Dimond Tic-Tac-Toe.h"
 #include "Memory-Tic-Tac-Toe.h"
+#include "SUS.h"
 #include <iostream>
 #include <limits>
 
@@ -73,6 +74,22 @@ void play_Dimond()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_Memory()
+{
+    auto ui = make_shared<MemoryConsoleUI>();
+    auto board = make_shared<MemoryBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_SUS()
+{
+    auto ui = make_shared<SUSConsoleUI>();
+    auto board = make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 void menu()
 {
@@ -87,7 +104,8 @@ void menu()
         cout << "5. Pyramid Tic-Tac-Toe" << endl;
         cout << "6. 5x5 Tic-Tac-Toe" << endl;
         cout << "7. Dimond Tic-Tac-Toe" << endl;
-        cout << "8. Exit" << endl;
+        cout << "8. Memory Tic-Tac-Toe" << endl;
+        cout << "9. SUS" << endl;
         cout << "===================================" << endl;
         cout << "Enter your choice: ";
 
@@ -123,8 +141,14 @@ void menu()
             play_Dimond();
             break;
         case 8:
-            cout << "Exiting the game." << endl;
+            play_Memory();
             break;
+        case 9:
+            play_SUS();
+            break;
+        case 10:
+            cout << "Exiting the program." << endl;
+            return;
         default:
             cout << "Invalid choice. Please try again." << endl;
             break;
