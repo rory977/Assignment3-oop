@@ -8,6 +8,7 @@
 #include "Dimond Tic-Tac-Toe.h"
 #include "Memory-Tic-Tac-Toe.h"
 #include "SUS.h"
+#include "Four-in-a-row.h"
 #include <iostream>
 #include <limits>
 
@@ -90,7 +91,14 @@ void play_SUS()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
-
+void play_FourInARow()
+{
+    auto ui = make_shared<FourInARowConsoleUI>();
+    auto board = make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 void menu()
 {
     int userChoice;
@@ -106,6 +114,8 @@ void menu()
         cout << "7. Dimond Tic-Tac-Toe" << endl;
         cout << "8. Memory Tic-Tac-Toe" << endl;
         cout << "9. SUS" << endl;
+        cout << "10. Four-in-a-row" << endl;
+        cout << "11. Exit" << endl;
         cout << "===================================" << endl;
         cout << "Enter your choice: ";
 
@@ -147,6 +157,8 @@ void menu()
             play_SUS();
             break;
         case 10:
+            play_FourInARow();
+            case 11:
             cout << "Exiting the program." << endl;
             return;
         default:
