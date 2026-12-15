@@ -125,9 +125,8 @@ void menu()
         cout << "8. Memory Tic-Tac-Toe" << endl;
         cout << "9. SUS" << endl;
         cout << "10. Four-in-a-row" << endl;
-        cout << "11. Exit" << endl;
-        cout << "10. Four in a Row" << endl;
         cout << "11. Word Tic-Tac-Toe" << endl;
+        cout << "12. Exit" << endl;
         cout << "===================================" << endl;
         cout << "Enter your choice: ";
 
