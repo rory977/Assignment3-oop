@@ -64,10 +64,10 @@ bool DimondBoard::is_win(const bgf::Player<char>& player) const{
                     nx += dirx[d];
                     ny += diry[d];
                 }
-                if (count==3) {
+                if (count>=3) {
                     has3[d] = true;
                 }
-                if (count==4) {
+                if (count>=4) {
                     has4[d] = true;
                 }
 
@@ -78,7 +78,7 @@ bool DimondBoard::is_win(const bgf::Player<char>& player) const{
     }
     for (int a=0; a<4; ++a){
         for (int b=0; b<4; ++b){
-            if (a!=b && has3[a] && has3[b]){
+            if (a!=b && has4[a] && has3[b]){
                 return true;
             }
         }
