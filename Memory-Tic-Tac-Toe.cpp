@@ -1,5 +1,21 @@
 #include "Memory-Tic-Tac-Toe.h"
 
+
+MemoryBoard::MemoryBoard() : bgf::Board<char>(3, 3, BLANK) {
+}
+bool MemoryBoard::update_board(const bgf::Move<char>& move) {
+    int x = move.get_x();
+    int y = move.get_y();
+    char symbol = move.get_symbol();
+
+    if (!in_bounds(x, y) || board[x][y] != BLANK) {
+        return false;
+    }
+    board[x][y] = symbol;
+    ++n_moves;
+    return true;
+}
+
 bool MemoryBoard::three_in_row(char symbol) const
 {
     if (symbol == BLANK) 

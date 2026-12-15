@@ -72,6 +72,14 @@ void play_Dimond()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_Memory()
+{
+    auto ui = make_shared<MemoryConsoleUI>();
+    auto board = make_shared<MemoryBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 
 void menu()
@@ -87,7 +95,8 @@ void menu()
         cout << "5. Pyramid Tic-Tac-Toe" << endl;
         cout<< "6. 5x5 Tic-Tac-Toe" << endl;
         cout << "7. Dimond Tic-Tac-Toe" << endl;
-        cout << "8. Exit" << endl;
+        cout << "8. Memory Tic-Tac-Toe" << endl;
+        cout << "9. Exit" << endl;
         cout << "===================================" << endl;
         cout << "Enter your choice: ";
 
@@ -123,6 +132,9 @@ void menu()
             play_Dimond();
             break;
         case 8:
+            play_Memory();
+            break;
+        case 9:
             cout << "Exiting the game." << endl;
             return;
         default:
