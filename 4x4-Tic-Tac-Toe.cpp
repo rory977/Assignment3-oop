@@ -39,17 +39,25 @@ bool fxfBoard::update_board(const bgf::Move<char>& move)
 
 bool fxfBoard::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
-
     for (int i = 0; i < 4; ++i) {
-        if ((board[i][0] == s && board[i][1] == s && board[i][2] == s && board[i][3] == s) ||
-            (board[0][i] == s && board[1][i] == s && board[2][i] == s && board[3][i] == s)) {
+        if ((board[i][0] == s && board[i][1] == s && board[i][2] == s ) ||
+            (board[i][1] == s && board[i][2] == s && board[i][3] == s ) ||
+            (board[0][i] == s && board[1][i] == s && board[2][i] == s ) ||
+            (board[1][i] == s && board[2][i] == s && board[3][i] == s )) {
             return true;
         }
     }
+        return  (board[1][0] == s && board[2][1] == s && board[2][2] == s ) ||
+                (board[0][0] == s && board[1][1] == s && board[2][2] == s ) ||
+                (board[0][1] == s && board[1][2] == s && board[2][3] == s ) ||
+                (board[1][1] == s && board[2][2] == s && board[3][3] == s ) ||
+                (board[1][3] == s && board[2][2] == s && board[3][1] == s ) ||
+                (board[0][3] == s && board[1][2] == s && board[2][1] == s ) ||
+                (board[1][2] == s && board[2][1] == s && board[3][0] == s ) ||
+                (board[0][2] == s && board[1][1] == s && board[2][0] == s );
+        }
+    
 
-    return (board[0][0] == s && board[1][1] == s && board[2][2] == s && board[3][3] == s) ||
-           (board[0][3] == s && board[1][2] == s && board[2][1] == s && board[3][0] == s);
-}
 
 std::vector<bgf::Move<char>> fxfBoard::get_valid_moves(char symbol) const
 {
